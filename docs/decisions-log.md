@@ -8,3 +8,7 @@ Implementation decisions made where the spec was open, wrong or silent. Newest l
 > to keep patched; no third-party requests means no cookie banner and fits the privacy story.
 > Cost: the header and footer are copied into each page, and `scripts/check.mjs` catches broken
 > links and anchors.
+>
+> **Oct 2026 — Install and connect steps mirror the app.** The site's setup steps are taken from
+> the app's onboarding strings and connector instruction screens in `droidthumb-android`. When
+> those change, change the site to match.
