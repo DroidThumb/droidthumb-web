@@ -265,6 +265,74 @@ test('footer: the footer line passes', () => {
   assert.deepEqual(rulesOf(result), []);
 });
 
+test('shared-blocks: identical header and footer on two pages pass', () => {
+  const withHeader = (body) => `<header class="site-header"><a class="wordmark" href="/">DroidThumb</a></header>\n${body}`;
+  const result = checkSite({
+    pages: {
+      '/index.html': fullPage(withHeader('<p>a</p>')),
+      '/install.html': fullPage(withHeader('<p>b</p>')),
+    },
+    files: BASE_FILES,
+  });
+  assert.deepEqual(result.errors.filter((e) => e.rule === 'shared-blocks'), []);
+});
+
+test('shared-blocks: a different header gives one error on that page, none on index', () => {
+  const result = checkSite({
+    pages: {
+      '/index.html': fullPage('<header class="site-header"><a class="wordmark" href="/">DroidThumb</a></header><p>a</p>'),
+      '/install.html': fullPage('<header class="site-header"><nav>different</nav></header><p>b</p>'),
+    },
+    files: BASE_FILES,
+  });
+  const shared = result.errors.filter((e) => e.rule === 'shared-blocks');
+  assert.equal(shared.length, 1);
+  assert.equal(shared[0].file, '/install.html');
+  assert.ok(shared[0].message.includes('header'));
+});
+
+test('shared-blocks: a different footer gives one error', () => {
+  const header = '<header class="site-header"><a class="wordmark" href="/">DroidThumb</a></header>';
+  const result = checkSite({
+    pages: {
+      '/index.html': fullPage(`${header}<p>a</p>`),
+      '/install.html': fullPage(`${header}<p>b</p>`).replace(
+        '<footer class="site-footer">DroidThumb is run by DRH Consulting Ltd, company number 15959641.</footer>',
+        '<footer class="site-footer">Different footer.</footer>'
+      ),
+    },
+    files: BASE_FILES,
+  });
+  const shared = result.errors.filter((e) => e.rule === 'shared-blocks');
+  assert.equal(shared.length, 1);
+  assert.equal(shared[0].file, '/install.html');
+  assert.ok(shared[0].message.includes('footer'));
+});
+
+test('shared-blocks: a page with no header gives one error', () => {
+  const result = checkSite({
+    pages: {
+      '/index.html': fullPage('<header class="site-header"><a class="wordmark" href="/">DroidThumb</a></header><p>a</p>'),
+      '/install.html': fullPage('<p>b</p>'),
+    },
+    files: BASE_FILES,
+  });
+  const shared = result.errors.filter((e) => e.rule === 'shared-blocks');
+  assert.equal(shared.length, 1);
+  assert.ok(shared[0].message.includes('missing'));
+});
+
+test('shared-blocks: no /index.html among pages gives no shared-blocks errors', () => {
+  const result = checkSite({
+    pages: {
+      '/install.html': fullPage('<p>b</p>'),
+      '/connect.html': fullPage('<p>c</p>'),
+    },
+    files: BASE_FILES,
+  });
+  assert.deepEqual(result.errors.filter((e) => e.rule === 'shared-blocks'), []);
+});
+
 test('placeholders: counts both plain and multi-class placeholders, not lookalikes', () => {
   const result = checkSite({
     pages: {

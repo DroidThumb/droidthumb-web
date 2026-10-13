@@ -138,6 +138,35 @@ export function checkSite({ pages, css = {}, files }) {
     }
   }
 
+  // Rule: shared-blocks (header and footer must match /index.html exactly)
+  const block = (html, tag, cls) => {
+    const m = html.match(new RegExp(`<${tag} class="${cls}">[\\s\\S]*?</${tag}>`));
+    return m ? m[0].trim() : null;
+  };
+  if (pages['/index.html']) {
+    const refHeader = block(pages['/index.html'], 'header', 'site-header');
+    const refFooter = block(pages['/index.html'], 'footer', 'site-footer');
+    for (const [page, html] of Object.entries(pages)) {
+      if (page === '/index.html') continue;
+      const header = block(html, 'header', 'site-header');
+      if (refHeader === null) {
+        // no header on /index.html to compare against: skip
+      } else if (header === null) {
+        add(page, 'shared-blocks', 'missing <header class="site-header"> block');
+      } else if (header !== refHeader) {
+        add(page, 'shared-blocks', 'header differs from the one on /index.html');
+      }
+      const footer = block(html, 'footer', 'site-footer');
+      if (refFooter === null) {
+        // no footer on /index.html to compare against: skip
+      } else if (footer === null) {
+        add(page, 'shared-blocks', 'missing <footer class="site-footer"> block');
+      } else if (footer !== refFooter) {
+        add(page, 'shared-blocks', 'footer differs from the one on /index.html');
+      }
+    }
+  }
+
   return { errors, placeholders };
 }
 

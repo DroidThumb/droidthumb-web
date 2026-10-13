@@ -12,3 +12,5 @@ Implementation decisions made where the spec was open, wrong or silent. Newest l
 > **Oct 2026 — Install and connect steps mirror the app.** The site's setup steps are taken from
 > the app's onboarding strings and connector instruction screens in `droidthumb-android`. When
 > those change, change the site to match.
+
+> **Oct 2026 — Dropdown menus use `<details>`.** The top bar's menus are `<details>` elements, so they open and close without JavaScript and work by tap on phones. `assets/nav.js` only adds closing other menus, closing on outside click and on Escape. The checker's `shared-blocks` rule keeps the copied header and footer identical across pages.
