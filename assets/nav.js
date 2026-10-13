@@ -6,7 +6,7 @@ document.addEventListener('toggle', (event) => {
       if (other !== event.target) other.open = false;
     }
   }
-});
+}, true);
 
 document.addEventListener('click', (event) => {
   for (const menu of menus()) {
