@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Connect your AI — DroidThumb</title>
-  <meta name="description" content="Connect Claude, ChatGPT or another MCP client to your phone with DroidThumb.">
+  <meta name="description" content="Connect Claude, ChatGPT or another MCP client to your phone through DroidThumb.">
   <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
@@ -15,11 +15,55 @@
 <p class="preview-banner">Early preview: it works, but expect rough edges.</p>
 <main>
   <h1>Connect your AI</h1>
-  <p class="placeholder">[W2] Connection guides (plan 02)</p>
+  <p>Add DroidThumb to your AI client with this address. When asked, sign in with the same Google account you used in the app.</p>
+  <div class="copy-box"><code id="mcp-url">https://mcp.droidthumb.com/mcp</code> <button type="button" data-copy="mcp-url">Copy</button></div>
+  <p>Jump to: <a href="#claude">Claude</a> · <a href="#chatgpt">ChatGPT</a> · <a href="#custom">Other MCP clients</a></p>
+  <section id="claude">
+    <h2>Claude</h2>
+    <ol class="steps">
+      <li>In Claude, open your profile menu and go to <strong>Settings › Connectors</strong>.</li>
+      <li>Click <strong>Add custom connector</strong>.</li>
+      <li>Paste the address above into <strong>MCP server URL</strong>.</li>
+      <li>For <strong>Authentication</strong>, choose <strong>Sign in now</strong>.</li>
+      <li>For <strong>OAuth client</strong>, choose <strong>Register automatically</strong> — Claude handles the rest, no client ID or secret needed.</li>
+      <li>Click <strong>Add</strong>, then sign in with the Google account you used in DroidThumb when the browser opens.</li>
+    </ol>
+    <p class="placeholder">[CHECK] Steps last checked against the live app: date</p>
+  </section>
+  <section id="chatgpt">
+    <h2>ChatGPT</h2>
+    <ol class="steps">
+      <li>In ChatGPT, open <strong>Settings › Apps</strong>.</li>
+      <li>Under <strong>Advanced settings</strong>, turn on <strong>Developer mode</strong> (one-time, lets ChatGPT connect to custom MCP servers).</li>
+      <li>Next to <strong>Advanced settings</strong>, click <strong>Create app</strong>.</li>
+      <li>Fill in the app details:
+        <ul>
+          <li><strong>Name:</strong> DroidThumb</li>
+          <li><strong>Description:</strong> Control my Android phone</li>
+        </ul>
+      </li>
+      <li>Paste the address above into <strong>MCP Server URL</strong>.</li>
+      <li>For <strong>Authentication</strong>, choose <strong>OAuth</strong>.</li>
+      <li>Click <strong>Create</strong>, then sign in with the Google account you used in DroidThumb when the browser opens.</li>
+    </ol>
+    <p class="placeholder">[CHECK] Steps last checked against the live app: date</p>
+  </section>
+  <section id="custom">
+    <h2>Other MCP clients</h2>
+    <p>Any MCP-compatible client can connect to this phone. In your client’s settings, look for an option to add a custom connector, remote MCP server, or MCP integration, then paste the URL above as the server address.</p>
+    <p>This server uses standard OAuth 2.1 with Dynamic Client Registration — if your client asks for a client ID and secret, leave them blank and let it register automatically; if it asks you to sign in, use the same Google account you used in DroidThumb.</p>
+    <p class="placeholder">[CHECK] Steps last checked against the live app: date</p>
+  </section>
+  <section id="try">
+    <h2>Try it</h2>
+    <p>Once connected, ask your AI something like:</p>
+    <blockquote>Use DroidThumb to open Settings on my phone and tell me which Android version it’s running.</blockquote>
+  </section>
 </main>
 <footer class="site-footer">
   <nav><a href="/privacy.html">Privacy</a> <a href="/terms.html">Terms</a> <a href="https://github.com/DroidThumb/droidthumb-android">Source code</a></nav>
   <p>DroidThumb is run by DRH Consulting Ltd, company number 15959641. <span class="placeholder">[LEGAL] Registered office address</span></p>
 </footer>
+<script src="/assets/copy.js" defer></script>
 </body>
 </html>

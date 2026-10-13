@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Install — DroidThumb</title>
-  <meta name="description" content="Install the DroidThumb app on your Android phone.">
+  <meta name="description" content="Install the DroidThumb app on your Android phone and set it up in a few steps.">
   <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
@@ -15,7 +15,37 @@
 <p class="preview-banner">Early preview: it works, but expect rough edges.</p>
 <main>
   <h1>Install DroidThumb</h1>
-  <p class="placeholder">[W2] Install steps (plan 02)</p>
+  <h2>You’ll need</h2>
+  <ul>
+    <li>An Android phone running Android 13 or newer.</li>
+    <li>A Google account.</li>
+    <li>An AI client that can add custom MCP connectors, such as Claude or ChatGPT.</li>
+  </ul>
+  <p>Open this page on your phone and download the app there.</p>
+  <p><a class="button" href="https://github.com/DroidThumb/droidthumb-android/releases/latest">Download the app (APK)</a></p>
+  <p class="placeholder">[D3] Version number and file size</p>
+  <h2>Set it up</h2>
+  <ol class="steps" id="steps">
+    <li><strong>Install it.</strong> Open the downloaded file. If Android says your browser isn’t allowed to install unknown apps, tap <strong>Settings</strong>, turn on <strong>Allow from this source</strong>, go back and tap <strong>Install</strong>.</li>
+    <li><strong>Turn on accessibility.</strong> Open DroidThumb and tap <strong>Open accessibility settings</strong>, then turn DroidThumb on. This is what lets DroidThumb read the screen and act on it — taps, swipes, typing.</li>
+    <li id="restricted"><strong>If Android blocks it.</strong> Android blocks this until you allow it once, in DroidThumb’s App info page:
+      <ol>
+        <li>Go back to DroidThumb and tap <strong>Open app info</strong>.</li>
+        <li>Tap the ⋮ menu (top right).</li>
+        <li>Tap <strong>Allow restricted settings</strong>.</li>
+        <li>Go back to Accessibility and turn DroidThumb on.</li>
+      </ol>
+      <div class="placeholder figure">[D6] Screenshot of the ⋮ menu showing “Allow restricted settings”</div>
+    </li>
+    <li><strong>Allow background use.</strong> Without this, Android can stop DroidThumb while your phone is idle, even mid-task. Tap <strong>Allow</strong>.</li>
+    <li><strong>Sign in with Google.</strong> Connects this phone to your DroidThumb account, so Claude, ChatGPT or any other AI client can reach it.</li>
+  </ol>
+  <p><a class="button" href="/connect.html">Next: connect your AI</a></p>
+  <h2 id="permissions">Why these permissions?</h2>
+  <ul>
+    <li><strong>Accessibility:</strong> lets DroidThumb read the screen and act on it (taps, swipes, typing).</li>
+    <li><strong>Background use:</strong> without it, Android can stop DroidThumb while your phone is idle, even mid-task.</li>
+  </ul>
 </main>
 <footer class="site-footer">
   <nav><a href="/privacy.html">Privacy</a> <a href="/terms.html">Terms</a> <a href="https://github.com/DroidThumb/droidthumb-android">Source code</a></nav>
