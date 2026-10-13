@@ -1,5 +1,5 @@
 import path from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { pathToFileURL, fileURLToPath } from 'node:url';
 import fs from 'node:fs';
 
 export function checkSite({ pages, css = {}, files }) {
@@ -19,39 +19,39 @@ export function checkSite({ pages, css = {}, files }) {
   const pageIds = {};
   const pageAttrs = {}; // list of { tag, name, value } for href/src
 
-  for (const [path, html] of Object.entries(pages)) {
+  for (const [page, html] of Object.entries(pages)) {
     const classAttrs = html.match(/class="([^"]*)"/g) || [];
     let count = 0;
     for (const attr of classAttrs) {
       const classes = attr.slice('class="'.length, -1).split(/\s+/);
       if (classes.includes('placeholder')) count++;
     }
-    placeholders[path] = count;
+    placeholders[page] = count;
 
     const title = html.match(/<title>([\s\S]*?)<\/title>/);
-    titles[path] = title ? title[1].trim() : '';
+    titles[page] = title ? title[1].trim() : '';
 
-    pageIds[path] = new Set();
-    for (const m of html.matchAll(/\bid="([^"]*)"/g)) pageIds[path].add(m[1]);
+    pageIds[page] = new Set();
+    for (const m of html.matchAll(/\bid="([^"]*)"/g)) pageIds[page].add(m[1]);
 
-    pageAttrs[path] = [];
+    pageAttrs[page] = [];
     for (const m of html.matchAll(/<(?:a|script|img|iframe|source|video|audio|link)\b[^>]*>/g)) {
       const tag = m[0];
       for (const name of ['href', 'src']) {
         const value = attrValue(tag, name);
-        if (value !== null) pageAttrs[path].push({ tag, name, value });
+        if (value !== null) pageAttrs[page].push({ tag, name, value });
       }
     }
   }
 
   // Rule: head
-  for (const [path, html] of Object.entries(pages)) {
-    if (!/^\s*<!doctype html>/i.test(html)) add(path, 'head', 'missing doctype');
-    if (!/<html[^>]*\blang="en-GB"/.test(html)) add(path, 'head', 'missing lang="en-GB"');
-    if (!/<meta[^>]*\bcharset="utf-8"/i.test(html)) add(path, 'head', 'missing charset="utf-8"');
-    if (!/<meta[^>]*\bname="viewport"/.test(html)) add(path, 'head', 'missing viewport meta');
-    const title = titles[path];
-    if (!title) add(path, 'head', 'missing title');
+  for (const [page, html] of Object.entries(pages)) {
+    if (!/^\s*<!doctype html>/i.test(html)) add(page, 'head', 'missing doctype');
+    if (!/<html[^>]*\blang="en-GB"/.test(html)) add(page, 'head', 'missing lang="en-GB"');
+    if (!/<meta[^>]*\bcharset="utf-8"/i.test(html)) add(page, 'head', 'missing charset="utf-8"');
+    if (!/<meta[^>]*\bname="viewport"/.test(html)) add(page, 'head', 'missing viewport meta');
+    const title = titles[page];
+    if (!title) add(page, 'head', 'missing title');
     let hasDescription = false;
     for (const m of html.matchAll(/<meta\b[^>]*>/g)) {
       if (attrValue(m[0], 'name') === 'description') {
@@ -59,34 +59,34 @@ export function checkSite({ pages, css = {}, files }) {
         if (content && content.trim()) hasDescription = true;
       }
     }
-    if (!hasDescription) add(path, 'head', 'missing description');
+    if (!hasDescription) add(page, 'head', 'missing description');
   }
 
   // Rule: title-unique
   const byTitle = {};
-  for (const [path, title] of Object.entries(titles)) {
-    (byTitle[title] = byTitle[title] || []).push(path);
+  for (const [page, title] of Object.entries(titles)) {
+    (byTitle[title] = byTitle[title] || []).push(page);
   }
   for (const group of Object.values(byTitle)) {
     if (group.length >= 2) {
-      for (const path of group) {
-        add(path, 'title-unique', `title "${titles[path]}" is also used by another page`);
+      for (const page of group) {
+        add(page, 'title-unique', `title "${titles[page]}" is also used by another page`);
       }
     }
   }
 
   // Rule: link (root-relative hrefs and srcs that must exist in files)
-  for (const [path, attrs] of Object.entries(pageAttrs)) {
+  for (const [page, attrs] of Object.entries(pageAttrs)) {
     for (const { value } of attrs) {
       if (!value.startsWith('/') || value.startsWith('//')) continue;
       const pathOnly = value.split('#')[0].split('?')[0] || '/';
       const resolved = pathOnly === '/' ? '/index.html' : pathOnly;
-      if (!filesSet.has(resolved)) add(path, 'link', `broken link to ${value}`);
+      if (!filesSet.has(resolved)) add(page, 'link', `broken link to ${value}`);
     }
   }
 
   // Rule: anchor
-  for (const [path, attrs] of Object.entries(pageAttrs)) {
+  for (const [page, attrs] of Object.entries(pageAttrs)) {
     for (const { name, value } of attrs) {
       if (name !== 'href') continue;
       if (/^(mailto:|tel:|http:|https:)/.test(value)) continue;
@@ -94,10 +94,10 @@ export function checkSite({ pages, css = {}, files }) {
       if (hashIndex === -1) continue;
       const fragment = value.slice(hashIndex + 1);
       if (fragment === '') {
-        add(path, 'anchor', 'href has an empty fragment (#)');
+        add(page, 'anchor', 'href has an empty fragment (#)');
         continue;
       }
-      let targetPath = path;
+      let targetPath = page;
       if (value.startsWith('/')) {
         const pathOnly = value.slice(0, hashIndex) || '/';
         targetPath = pathOnly === '/' ? '/index.html' : pathOnly;
@@ -105,36 +105,36 @@ export function checkSite({ pages, css = {}, files }) {
       const targetIds = pageIds[targetPath];
       if (!targetIds) continue; // missing page is reported by the link rule
       if (!targetIds.has(fragment)) {
-        add(path, 'anchor', `no element with id "${fragment}" on ${targetPath}`);
+        add(page, 'anchor', `no element with id "${fragment}" on ${targetPath}`);
       }
     }
   }
 
   // Rule: external-resource
   const isExternal = (v) => /^(https?:)?\/\//.test(v) || /^(http:|https:)/.test(v);
-  for (const [path, attrs] of Object.entries(pageAttrs)) {
+  for (const [page, attrs] of Object.entries(pageAttrs)) {
     for (const { tag, name, value } of attrs) {
       if (name === 'src' && isExternal(value)) {
-        add(path, 'external-resource', `src loads from another host: ${value}`);
+        add(page, 'external-resource', `src loads from another host: ${value}`);
       }
       if (name === 'href' && tag.startsWith('<link') && isExternal(value)) {
-        add(path, 'external-resource', `link loads from another host: ${value}`);
+        add(page, 'external-resource', `link loads from another host: ${value}`);
       }
     }
   }
-  for (const [path, text] of Object.entries(css)) {
+  for (const [page, text] of Object.entries(css)) {
     for (const m of text.matchAll(/url\(\s*(['"]?)([^'")]+)\1\s*\)|@import\s+(?:url\(\s*(['"]?)([^'")]+)\3\s*\)|(['"])([^'"]+)\5)/g)) {
       const value = m[2] || m[4] || m[6];
       if (isExternal(value)) {
-        add(path, 'external-resource', `css loads from another host: ${value}`);
+        add(page, 'external-resource', `css loads from another host: ${value}`);
       }
     }
   }
 
   // Rule: footer
-  for (const [path, html] of Object.entries(pages)) {
+  for (const [page, html] of Object.entries(pages)) {
     if (!html.includes('DRH Consulting Ltd')) {
-      add(path, 'footer', 'footer does not mention DRH Consulting Ltd');
+      add(page, 'footer', 'footer does not mention DRH Consulting Ltd');
     }
   }
 
@@ -142,7 +142,7 @@ export function checkSite({ pages, css = {}, files }) {
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const root = process.cwd();
+  const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
   const pages = {};
   const files = [];
   const css = {};
