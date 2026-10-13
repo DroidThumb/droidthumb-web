@@ -10,7 +10,30 @@
 <body>
 <header class="site-header">
   <a class="wordmark" href="/">DroidThumb</a>
-  <nav><a href="/install.html">Install</a> <a href="/connect.html">Connect</a></nav>
+  <nav class="site-nav" aria-label="Main">
+    <details class="menu">
+      <summary>Install</summary>
+      <ul>
+        <li><a href="/install.html">On your phone</a></li>
+        <li><a href="/install.html#account">Create your account</a></li>
+        <li><a href="/install.html#restricted">If Android blocks it</a></li>
+      </ul>
+    </details>
+    <details class="menu">
+      <summary>Connect</summary>
+      <ul>
+        <li><a href="/connect.html#claude">Claude</a></li>
+        <li><a href="/connect.html#chatgpt">ChatGPT</a></li>
+        <li><a href="/connect.html#custom">Other MCP clients</a></li>
+      </ul>
+    </details>
+    <details class="menu">
+      <summary>Services</summary>
+      <ul>
+        <li><a href="/services.html#app-development">App development</a></li>
+      </ul>
+    </details>
+  </nav>
 </header>
 <p class="preview-banner">Early preview: it works, but expect rough edges.</p>
 <main>
@@ -21,5 +44,6 @@
   <nav><a href="/privacy.html">Privacy</a> <a href="/terms.html">Terms</a> <a href="https://github.com/DroidThumb/droidthumb-android">Source code</a></nav>
   <p>DroidThumb is run by DRH Consulting Ltd, company number 15959641. <span class="placeholder">[LEGAL] Registered office address</span></p>
 </footer>
+  <script src="/assets/nav.js" defer></script>
 </body>
 </html>
