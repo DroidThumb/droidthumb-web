@@ -1,0 +1,8 @@
+{
+  "name": "droidthumb-web",
+  "private": true,
+  "scripts": {
+    "test": "node --test scripts/check.test.mjs && node scripts/check.mjs",
+    "check": "node scripts/check.mjs"
+  }
+}
