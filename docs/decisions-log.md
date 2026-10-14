@@ -16,3 +16,5 @@ Implementation decisions made where the spec was open, wrong or silent. Newest l
 > **Oct 2026 — Dropdown menus use `<details>`.** The top bar's menus are `<details>` elements, so they open and close without JavaScript and work by tap on phones. `assets/nav.js` only adds closing other menus, closing on outside click and on Escape. The checker's `shared-blocks` rule keeps the copied header and footer identical across pages.
 
 > **Oct 2026 — Account button points to an interim page.** The header's "My account" button links to `/account.html`, which sends people to the app. When the web account page exists on `app.droidthumb.com` (after production switches to accounts), change the button's link in every page's header to it and retire account.html.
+
+> **Oct 2026 — Redesign: brand colours, logo and self-hosted fonts.** Colours and logo come from hq `brand/` (orange #FF5A1F, ink #15171B, cream #F3F0E8, teal accent). The logo is inlined as SVG in the shared header so its ink parts follow the light/dark theme. Fonts (Oxanium for headings and the wordmark, Instrument Sans for text) are served from `/assets/fonts/` because the checker forbids loading from other hosts.
