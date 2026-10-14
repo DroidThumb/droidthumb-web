@@ -1,20 +1,40 @@
+@font-face {
+  font-family: "Oxanium";
+  src: url("/assets/fonts/oxanium-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("/assets/fonts/instrument-sans-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
 :root {
-  --bg: #ffffff;
-  --fg: #1a1a1a;
-  --muted: #6b6b6b;
-  --accent: #2557d6;
-  --border: #d9d9d9;
-  --account: #1f8a4c;
+  --bg: #f3f0e8;
+  --surface: #ffffff;
+  --raised: #e9e5da;
+  --fg: #15171b;
+  --muted: #5a5d63;
+  --border: #d8d3c6;
+  --brand: #ff5a1f;
+  --on-brand: #15171b;
+  --accent: #0b6f79;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #16181d;
-    --fg: #ececec;
-    --muted: #9a9a9a;
-    --accent: #6c8fff;
-    --border: #3a3d44;
-    --account: #3fb96f;
+    --bg: #15171b;
+    --surface: #1d2025;
+    --raised: #262a30;
+    --fg: #f3f0e8;
+    --muted: #a6a49e;
+    --border: #343840;
+    --brand: #ff5a1f;
+    --on-brand: #15171b;
+    --accent: #5cc8cf;
   }
 }
 
@@ -26,14 +46,20 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--fg);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 1.0625rem;
   line-height: 1.6;
 }
 
-.site-header,
-main,
-.site-footer {
+main {
   max-width: 42rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.site-header,
+.site-footer {
+  max-width: 75rem;
   margin: 0 auto;
   padding: 0 1rem;
 }
@@ -61,6 +87,7 @@ details.menu {
 
 details.menu summary {
   display: flex;
+  font-weight: 500;
   align-items: center;
   min-height: 44px;
   padding: 0 0.5rem;
@@ -86,7 +113,7 @@ details.menu > ul {
   margin: 0;
   padding: 0.25rem 0;
   list-style: none;
-  background: var(--bg);
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 0.375rem;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
@@ -116,11 +143,12 @@ details.menu > ul a:focus {
   min-height: 44px;
   padding: 0 1rem;
   margin-left: 0.5rem;
-  background: var(--account);
-  color: var(--bg);
+  background: var(--brand);
+  color: var(--on-brand);
   font-weight: 600;
   text-decoration: none;
-  border-radius: 0.375rem;
+  border-radius: 999px;
+  padding: 0 1.1rem;
 }
 
 .account-button:hover,
@@ -129,10 +157,28 @@ details.menu > ul a:focus {
 }
 
 .wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  font-family: "Oxanium", "Instrument Sans", system-ui, sans-serif;
   font-weight: 700;
-  font-size: 1.125rem;
+  font-size: 1.5rem;
   color: var(--fg);
   text-decoration: none;
+}
+
+.wordmark .logo {
+  height: 40px;
+  width: auto;
+}
+
+.logo-ink {
+  fill: var(--fg);
+}
+
+.brand-t {
+  color: var(--brand);
 }
 
 .site-footer nav a {
@@ -162,6 +208,9 @@ main {
 
 h1,
 h2 {
+  font-family: "Oxanium", "Instrument Sans", system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   line-height: 1.25;
 }
 
@@ -170,21 +219,29 @@ a {
 }
 
 .button {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
   min-height: 44px;
   margin: 0.25rem 0;
-  padding: 0.5rem 1.25rem;
-  background: var(--accent);
-  color: var(--bg);
+  padding: 0.75rem 1.5rem;
+  background: var(--brand);
+  color: var(--on-brand);
   font-weight: 600;
   text-decoration: none;
-  border-radius: 0.375rem;
-  border: 1px solid var(--accent);
+  border-radius: 14px;
+  border: 1px solid var(--brand);
 }
 
 .button.secondary {
-  background: transparent;
-  color: var(--accent);
+  background: var(--surface);
+  color: var(--fg);
+  border-color: var(--border);
+}
+
+.button.dark {
+  background: var(--fg);
+  color: var(--bg);
+  border-color: var(--fg);
 }
 
 .steps {
@@ -268,4 +325,288 @@ blockquote {
 .site-footer nav a {
   margin: 0 1rem 0 0;
   color: var(--muted);
+}
+
+.site-footer .footer-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.site-footer .wordmark {
+  font-size: 1.25rem;
+}
+
+main.home {
+  max-width: 75rem;
+  padding-top: 0;
+}
+
+.home section {
+  padding: 4rem 0;
+}
+
+.home h1 {
+  margin: 0;
+  font-size: clamp(2.6rem, 4.5vw + 1rem, 4.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+.home h2 {
+  margin: 0 0 2rem;
+  font-size: clamp(2rem, 3vw + 1rem, 2.75rem);
+  line-height: 1.05;
+}
+
+.home h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+}
+
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4rem;
+}
+
+.hero-text {
+  flex: 1 1 28rem;
+  min-width: 0;
+}
+
+.hero-text p {
+  margin: 1.5rem 0 0;
+}
+
+.hero-text .badge {
+  margin: 0 0 1.5rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.lead {
+  max-width: 34rem;
+  font-size: 1.25rem;
+  color: var(--muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.small,
+.note {
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+.phone {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 300px;
+  height: 600px;
+  margin: 0 auto;
+  padding: 28px 18px 18px;
+  border: 10px solid var(--raised);
+  border-radius: 44px;
+  background: var(--surface);
+  box-shadow: 0 0 0 2px var(--brand), 0 30px 80px rgba(0, 0, 0, 0.25);
+}
+
+.phone-row {
+  position: relative;
+  height: 64px;
+  border-radius: 14px;
+  background: var(--raised);
+}
+
+.phone-row::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--border);
+}
+
+.phone-row::after {
+  content: "";
+  position: absolute;
+  top: 27px;
+  left: 64px;
+  right: 60px;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--border);
+}
+
+.phone-row.active {
+  outline: 2px solid var(--brand);
+}
+
+.tap {
+  position: absolute;
+  top: 17px;
+  right: 18px;
+  width: 30px;
+  height: 30px;
+  border: 3px solid var(--brand);
+  border-radius: 50%;
+  background: rgba(255, 90, 31, 0.18);
+}
+
+.control-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+  padding: 10px 10px 10px 16px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.control-bar .dot {
+  background: var(--brand);
+}
+
+.control-bar .label {
+  flex: 1;
+}
+
+.ctl {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--raised);
+}
+
+.ctl svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.home .band {
+  padding: 3rem;
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  background: var(--surface);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1.25rem;
+}
+
+.card {
+  padding: 1.75rem;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--bg);
+}
+
+.card p,
+.features p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.num {
+  display: block;
+  margin-bottom: 0.75rem;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: 0.9375rem;
+  color: var(--accent);
+}
+
+.home .video-box {
+  border-radius: 24px;
+  background: var(--surface);
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 2rem;
+}
+
+.icon {
+  display: block;
+  width: 28px;
+  height: 28px;
+  margin-bottom: 0.75rem;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.note {
+  margin: 2rem 0 0;
+}
+
+.home .cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 4rem;
+  padding: 3rem;
+  border-radius: 28px;
+  background: var(--raised);
+}
+
+.cta > div {
+  flex: 1 1 26rem;
+  min-width: 0;
+}
+
+.home .cta h2 {
+  margin: 0 0 0.5rem;
+  font-size: 2.125rem;
+}
+
+@media (max-width: 40rem) {
+  .home .band,
+  .home .cta {
+    padding: 1.5rem;
+  }
 }
