@@ -39,7 +39,7 @@
     <a class="account-button" href="/account.html">My account</a>
   </nav>
 </header>
-<p class="preview-banner">Early preview: it works, but expect rough edges.</p>
+<p class="preview-banner">Public alpha: it works, but expect rough edges. <a href="/install.html#problems">Report a problem</a></p>
 <main>
   <h1>Install DroidThumb</h1>
   <h2>You’ll need</h2>
@@ -49,11 +49,11 @@
     <li>An AI client that can add custom MCP connectors, such as Claude or ChatGPT.</li>
   </ul>
   <p>Open this page on your phone and download the app there.</p>
-  <p><a class="button" href="https://github.com/DroidThumb/droidthumb-android/releases/latest">Download the app (APK)</a></p>
-  <p class="placeholder">[D3] Version number and file size</p>
+  <p><a class="button" href="https://github.com/DroidThumb/droidthumb-android/releases/latest/download/droidthumb.apk">Download the app (APK)</a></p>
+  <p class="small">Version 0.1.0 (alpha). Older versions and release notes are on <a href="https://github.com/DroidThumb/droidthumb-android/releases">GitHub</a>.</p>
   <h2>Set it up</h2>
   <ol class="steps" id="steps">
-    <li><strong>Install it.</strong> Open the downloaded file. If Android says your browser isn’t allowed to install unknown apps, tap <strong>Settings</strong>, turn on <strong>Allow from this source</strong>, go back and tap <strong>Install</strong>.</li>
+    <li><strong>Install it.</strong> Open the downloaded file. If Android says your browser isn’t allowed to install unknown apps, tap <strong>Settings</strong>, turn on <strong>Allow from this source</strong>, go back and tap <strong>Install</strong>. If Google Play Protect offers to scan the app, either choice is fine.</li>
     <li><strong>Turn on accessibility.</strong> Open DroidThumb and tap <strong>Open accessibility settings</strong>, then turn DroidThumb on. This is what lets DroidThumb read the screen and act on it — taps, swipes, typing.</li>
     <li id="restricted"><strong>If Android blocks it.</strong> Android blocks this until you allow it once, in DroidThumb’s App info page:
       <ol>
@@ -66,6 +66,7 @@
     </li>
     <li><strong>Allow background use.</strong> Without this, Android can stop DroidThumb while your phone is idle, even mid-task. Tap <strong>Allow</strong>.</li>
     <li id="account"><strong>Sign in with Google.</strong> Connects this phone to your DroidThumb account, so Claude, ChatGPT or any other AI client can reach it.</li>
+    <li><strong>Keep it on.</strong> While your AI works, a small bar at the top of the screen shows what it’s doing. Tap it to pause or stop.</li>
   </ol>
   <p><a class="button" href="/connect.html">Next: connect your AI</a></p>
   <h2 id="permissions">Why these permissions?</h2>
@@ -73,11 +74,19 @@
     <li><strong>Accessibility:</strong> lets DroidThumb read the screen and act on it (taps, swipes, typing).</li>
     <li><strong>Background use:</strong> without it, Android can stop DroidThumb while your phone is idle, even mid-task.</li>
   </ul>
+  <h2 id="problems">If something isn’t working</h2>
+  <ul>
+    <li><strong>An app won’t open while DroidThumb is on.</strong> Some banking and phone-network apps refuse to run while any accessibility service is switched on. Pause DroidThumb’s permission from its Home screen while you use them, then switch it back on.</li>
+    <li><strong>Your AI says the phone is locked.</strong> Unlock it. DroidThumb can never unlock your phone for your AI.</li>
+    <li><strong>Accessibility keeps switching off.</strong> Some phones turn it off to save battery. Allow background use (step 4) and switch accessibility back on.</li>
+  </ul>
+  <h3>Report a problem</h3>
+  <p>DroidThumb is in public alpha, so things will go wrong. Tell us: email <a href="mailto:danielray97.harris@gmail.com">danielray97.harris@gmail.com</a> or <a href="https://github.com/DroidThumb/droidthumb-android/issues/new">open an issue on GitHub</a>. Include your phone model, its Android version and what you asked your AI to do. Please don’t send screenshots showing personal information.</p>
 </main>
 <footer class="site-footer">
   <div class="footer-top">
     <a class="wordmark" href="/">Droid<span class="brand-t">T</span>humb</a>
-    <nav aria-label="Footer"><a href="/install.html">Install</a> <a href="/connect.html">Connect</a> <a href="/services.html">Services</a> <a href="/privacy.html">Privacy</a> <a href="/terms.html">Terms</a> <a href="https://github.com/DroidThumb/droidthumb-android">Source code</a></nav>
+    <nav aria-label="Footer"><a href="/install.html">Install</a> <a href="/connect.html">Connect</a> <a href="/services.html">Services</a> <a href="/privacy.html">Privacy</a> <a href="/terms.html">Terms</a> <a href="/install.html#problems">Report a problem</a> <a href="https://github.com/DroidThumb/droidthumb-android">Source code</a></nav>
   </div>
   <p>DroidThumb is a product of DRH Consulting Ltd, registered in England and Wales, company number 15959641. Registered office: 38 Hazel Grove, Marton-in-Cleveland, Middlesbrough TS7 8DJ.</p>
 </footer>
