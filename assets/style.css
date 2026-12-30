@@ -337,6 +337,7 @@ blockquote {
 
 .site-footer .wordmark {
   font-size: 1.25rem;
+  gap: 0;
 }
 
 main.home {
